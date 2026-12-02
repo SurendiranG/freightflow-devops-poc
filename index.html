@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreightFlow | DevOps CI/CD POC</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    background: #111c35;
+    color: white;
+    padding: 28px 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+.logo-sub {
+    color: #94a3b8;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 45px;
+}
+
+.menu a {
+    display: block;
+    padding: 14px;
+    margin-bottom: 8px;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.menu a.active,
+.menu a:hover {
+    background: #263b60;
+    color: white;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 32px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 15px;
+}
+
+.header h1 {
+    font-size: 27px;
+}
+
+.owner {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.project-banner {
+    background: linear-gradient(120deg, #172554, #1d4ed8, #0284c7);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.project-banner h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.project-banner p {
+    color: #dbeafe;
+    line-height: 1.7;
+}
+
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.tag {
+    background: rgba(255,255,255,0.15);
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.card p {
+    color: #64748b;
+    margin-bottom: 13px;
+    font-size: 14px;
+}
+
+.card h2 {
+    font-size: 29px;
+    color: #1d4ed8;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    overflow-x: auto;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    font-size: 19px;
+}
+
+table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+th {
+    color: #64748b;
+}
+
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.transit {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.delivered {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.pending {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tech {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 2;
+    padding: 15px;
+}
+
+@media(max-width: 1000px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .logo-sub {
+        margin-bottom: 15px;
+    }
+
+    .menu a {
+        display: inline-block;
+        padding: 9px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">FreightFlow</div>
+    <div class="logo-sub">DEVOPS PROJECT</div>
+
+    <nav class="menu">
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">Bookings</a>
+        <a href="#">Shipments</a>
+        <a href="#">Customers</a>
+        <a href="#">Reports</a>
+        <a href="#">Project Information</a>
+    </nav>
+</aside>
+
+<main class="main">
+
+    <header class="header">
+        <h1>Project Dashboard</h1>
+        <div class="owner">Project Owner: <strong>Surendiran G</strong></div>
+    </header>
+
+    <section class="project-banner">
+        <h2>FreightFlow – DevOps CI/CD POC</h2>
+        <p>
+            Freight Booking Management System<br>
+            Demonstrating automated build, continuous integration
+            and continuous deployment using Jenkins and GitHub.
+        </p>
+
+        <div class="project-meta">
+            <span class="tag">Environment: Development</span>
+            <span class="tag">Version: 1.0.0</span>
+            <span class="tag">Status: POC</span>
+        </div>
+    </section>
+
+    <section class="cards">
+        <div class="card">
+            <p>Total Bookings</p>
+            <h2>248</h2>
+        </div>
+
+        <div class="card">
+            <p>In Transit</p>
+            <h2>86</h2>
+        </div>
+
+        <div class="card">
+            <p>Delivered</p>
+            <h2>142</h2>
+        </div>
+
+        <div class="card">
+            <p>Pending</p>
+            <h2>20</h2>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Recent Shipments</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Shipment ID</th>
+                    <th>Customer</th>
+                    <th>Destination</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>FR-1001</td>
+                    <td>Global Exports</td>
+                    <td>Chennai</td>
+                    <td><span class="status transit">In Transit</span></td>
+                </tr>
+
+                <tr>
+                    <td>FR-1002</td>
+                    <td>Ocean Traders</td>
+                    <td>Singapore</td>
+                    <td><span class="status delivered">Delivered</span></td>
+                </tr>
+
+                <tr>
+                    <td>FR-1003</td>
+                    <td>Prime Logistics</td>
+                    <td>Dubai</td>
+                    <td><span class="status pending">Pending</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="section">
+        <h2>DevOps Technology Stack</h2>
+        <div class="tech-stack">
+            <span class="tech">Ubuntu Linux</span>
+            <span class="tech">Nginx</span>
+            <span class="tech">GitHub</span>
+            <span class="tech">Jenkins</span>
+            <span class="tech">CI/CD Pipeline</span>
+            <span class="tech">HTML5</span>
+            <span class="tech">CSS3</span>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <strong>FreightFlow – DevOps CI/CD POC</strong><br>
+        Designed & Maintained by Surendiran G<br>
+        Version 1.0.0 | Development Environment
+    </footer>
+
+</main>
+</body>
+</html>
