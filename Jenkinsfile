@@ -54,27 +54,27 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
+        stage('Deploy UAT') {
             steps {
                 sh '''
                    VERSION=$(cat "$WORKSPACE/version.txt")
-                        echo "Deploying version: $VERSION"
-                   cp "$WORKSPACE/index.html" /var/www/html/index.html
+                        echo "Deploying UAT version: $VERSION"
+                   cp "$WORKSPACE/index.html" /var/www/uat/index.html
                '''
             }
         }
-        stage('Verify') {
+        stage('Verify UAT') {
             steps {
                 sh '''
                    VERSION=$(cat "$WORKSPACE/version.txt")
             echo "Expected version: $VERSION"
 
-            if ! curl -sf http://localhost/index.html | grep -q "Version $VERSION"; then
-                echo "ERROR: live site does not show Version $VERSION"
+            if ! curl -sf http://localhost:8081/index.html | grep -q "Version $VERSION"; then
+                echo "ERROR: UAT site does not show Version $VERSION"
                 exit 1
             fi
 
-            echo "SUCCESS: live site shows Version $VERSION"
+            echo "SUCCESS: UAT site shows Version $VERSION"
 
                 '''
             }
@@ -89,7 +89,7 @@ pipeline {
             echo 'The Build failed. Read the log of the red stage.'
         }
         aborted {
-            echo 'The release was stopped by a Surendiran.'
+            echo 'The release was stopped by a Manager.'
         }
     }
 }
