@@ -36,11 +36,14 @@ pipeline {
        }
    
 
+
+
         stage('Package') {             
           steps {
               sh '''
                  VERSION=$(cat "$WORKSPACE/version.txt")
             echo "Packaging freightflow-$VERSION.tar.gz"
+            rm -f freightflow-*.tar.gz
             tar -czf "freightflow-$VERSION.tar.gz" index.html version.txt
         '''
         archiveArtifacts artifacts: 'freightflow-*.tar.gz', fingerprint: true
