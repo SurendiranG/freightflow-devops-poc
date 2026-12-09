@@ -37,7 +37,11 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                echo 'Deploying...'
+                sh '''
+                   VERSION=$(cat "$WORKSPACE/version.txt")
+                        echo "Deploying version: $VERSION"
+                   cp "$WORKSPACE/index.html" /var/www/html/index.html
+               '''
             }
         }
         stage('Verify') {
