@@ -36,8 +36,6 @@ pipeline {
        }
    
 
-
-
         stage('Package') {             
           steps {
               sh '''
@@ -49,6 +47,12 @@ pipeline {
         archiveArtifacts artifacts: 'freightflow-*.tar.gz', fingerprint: true
              }
          }
+
+        stage('Approval') {
+            steps {
+                input message: 'Is the package ready to go to UAT?', ok: 'Yes, go ahead'
+            }
+        }
 
         stage('Deploy') {
             steps {
