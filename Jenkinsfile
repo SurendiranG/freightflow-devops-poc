@@ -48,7 +48,7 @@ pipeline {
              }
          }
 
-        stage('Approval') {
+        stage('Approval UAT') {
             steps {
                 input message: 'Is the package ready to go to UAT?', ok: 'Yes, go ahead', submitter: 'Manager'
             }
@@ -63,11 +63,12 @@ pipeline {
                '''
             }
         }
+
         stage('Verify UAT') {
             steps {
                 sh '''
                    VERSION=$(cat "$WORKSPACE/version.txt")
-            echo "Expected version: $VERSION"
+            echo "Expected UAT version: $VERSION"
 
             if ! curl -sf http://localhost:8081/index.html | grep -q "Version $VERSION"; then
                 echo "ERROR: UAT site does not show Version $VERSION"
@@ -79,8 +80,44 @@ pipeline {
                 '''
             }
         }
+
+         stage('Approval Live') {
+            steps {
+                input message: 'Is the package ready to go to LIVE?', ok: 'Yes, go ahead', submitter: 'CEO'
+            }
+        }
+
+            stage('Deploy Live') {
+                   steps {
+                sh '''
+                    VERSION=$(cat "$WORKSPACE/version.txt")
+                    echo "Deploying Live version: $VERSION"
+                    cp "$WORKSPACE/index.html" /var/www/html/index.html
+               '''
+            }
+        }
+  
+             stage('Verify Live') {
+                    steps {
+                sh '''
+                   VERSION=$(cat "$WORKSPACE/version.txt")
+            echo "Expected Live version: $VERSION"
+
+            if ! curl -sf http://localhost/index.html | grep -q "Version $VERSION"; then
+                echo "ERROR: Live site does not show Version $VERSION"
+                exit 1
+            fi
+
+            echo "SUCCESS: Live site shows Version $VERSION"
+
+                '''
+            }
+        }
+
+
     }
 
+            
     post {
         success {
             echo 'The Build finished and the Website was verified.'
@@ -89,7 +126,8 @@ pipeline {
             echo 'The Build failed. Read the log of the red stage.'
         }
         aborted {
-            echo 'The release was stopped by a Manager.'
+            echo 'The release was stopped.'
         }
     }
+    
 }
