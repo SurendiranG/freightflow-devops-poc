@@ -80,4 +80,16 @@ pipeline {
             }
         }
     }
+
+    post {
+        success {
+            echo 'The Build finished and the Website was verified.'
+        }
+        failure {
+            echo 'The Build failed. Read the log of the red stage.'
+        }
+        aborted {
+            echo 'The release was stopped by a Surendiran.'
+        }
+    }
 }
