@@ -2,11 +2,39 @@ pipeline {
     agent any
 
     stages {
-        stage('Validate') {
-            steps {
-                echo 'Validating release...'
-            }
-        }
+       stage('Validate') {
+           steps {
+              sh '''
+              echo "Starting the FreightFlow-Pipeline deployment...."
+
+# 1. Check that the source files exist
+
+                if [ ! -f "$WORKSPACE/index.html" ]; then
+                   echo "ERROR: index.html not found in Jenkins workspace"
+                   exit 1
+                fi
+
+                if [ ! -f "$WORKSPACE/version.txt" ]; then
+                   echo "ERROR: version.txt not found in Jenkins workspace"
+                   exit 1
+                fi
+
+
+# 2. Read the release version from the repo
+
+                 VERSION=$(cat "$WORKSPACE/version.txt")
+                   echo "Release version: $VERSION"
+
+# 3. Validate: index.html must match version.txt
+
+                  if ! grep -q "Version $VERSION" "$WORKSPACE/index.html"; then
+                     echo "ERROR: index.html does not contain Version $VERSION"
+                     exit 1
+                  fi
+             '''
+          }  
+       }
+
         stage('Deploy') {
             steps {
                 echo 'Deploying...'
