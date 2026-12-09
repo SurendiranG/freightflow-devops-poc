@@ -50,7 +50,7 @@ pipeline {
 
         stage('Approval') {
             steps {
-                input message: 'Is the package ready to go to UAT?', ok: 'Yes, go ahead'
+                input message: 'Is the package ready to go to UAT?', ok: 'Yes, go ahead', submitter: 'Manager'
             }
         }
 
