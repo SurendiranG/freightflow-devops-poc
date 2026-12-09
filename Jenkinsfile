@@ -46,7 +46,18 @@ pipeline {
         }
         stage('Verify') {
             steps {
-                echo 'Verifying...'
+                sh '''
+                   VERSION=$(cat "$WORKSPACE/version.txt")
+            echo "Expected version: $VERSION"
+
+            if ! curl -sf http://localhost/index.html | grep -q "Version $VERSION"; then
+                echo "ERROR: live site does not show Version $VERSION"
+                exit 1
+            fi
+
+            echo "SUCCESS: live site shows Version $VERSION"
+
+                '''
             }
         }
     }
